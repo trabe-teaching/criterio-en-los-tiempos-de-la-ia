@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>El criterio en los tiempos de la IA</title>
+  <link href="https://unpkg.com/prismjs@1.29.0/themes/prism-tomorrow.css" rel="stylesheet" />
+
+  <style>
+    @font-face {
+      font-family: 'ASM-Regular';
+      src: url('fonts/31A5DC_3_0.eot') format('opentype'),
+           url('fonts/31A5DC_3_0.woff') format('woff'),
+           url('fonts/31A5DC_3_0.ttf') format('truetype');
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-size: 4vh;
+      line-height: 5vh;
+      font-family: "ASM-Regular", sans-serif;
+    }
+
+    a {
+      color: #3333ff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #ff33cc;
+    }
+
+    small {
+      font-size: 60%;
+    }
+
+    .container {
+      scroll-snap-type: y mandatory;
+      height: 100vh;
+      width: 100vw;
+      overflow-x: hidden;
+    }
+
+    section {
+      scroll-snap-align: start;
+      height: 100vh;
+      width: 100vw;
+      padding: 10vh 5vw;
+      display: flex;
+      flex-flow: column;
+      justify-content: start;
+      align-items: start;
+      text-align: center;
+    }
+
+    section.center,
+    section.cover--first,
+    section.disclaimer,
+    section.meme,
+    section.blue,
+    section.black {
+      justify-content: center;
+      align-items: center;
+    }
+
+    section.disclaimer {
+      color: #fff;
+      background-color: rgb(157, 41, 41);
+    }
+
+    section.blue {
+      color: #fff;
+      background-color: #3333ff;
+    }
+
+    section.blue a {
+      color: #fff;
+    }
+
+    section.blue a:hover {
+      color: #ff33cc;
+    }
+
+    section.black {
+      color: #fff;
+      background-color: #000;
+    }
+
+    section.cover {
+     flex-flow: row;
+     align-items: center
+    }
+
+    section.cover > * {
+      width: 35vw;
+    }
+
+    section.cover > * + * {
+      margin-left: 10vw;
+    }
+
+    section.cover > div {
+      display: flex;
+      flex-flow: column;
+    }
+
+    section.source {
+      background-color: #2d2d2d;
+    }
+
+    section.source pre {
+      text-align: left;
+      padding: 0 !important;
+      margin: 0 !important;
+      margin-top: -1em !important;
+      line-height: 1 !important;
+      font-size: 75% !important;
+    }
+
+    section.source.source--small pre {
+      line-height: 0.7 !important;
+    }
+
+    section.source pre code {
+      font-size: 70% !important;
+    }
+
+    section.source.source--small pre code {
+      font-size: 60% !important;
+    }
+
+    section.quote {
+      background-color: #eaeaea;
+      justify-content: center;
+    }
+
+    section.quote blockquote {
+      margin-left: 0;
+      text-align: left;
+      font-size: 90%;
+      line-height: 1.3;
+      margin: 4vh 0;
+    }
+
+    section.quote cite {
+      display: block;
+      font-style: normal;
+      font-size: 70%;
+      color: #666;
+      margin-top: 2vh;
+    }
+
+    section.quote em {
+      padding: 4px;
+      background-color: rgb(251, 234, 116);
+      font-style: normal;
+    }
+
+    code {
+      background-color: #ddd;
+      font-size: 90%;
+    }
+
+    img {
+      display: block;
+    }
+
+    h1 {
+      font-size: 9vh;
+      line-height: 10vh;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    h2 {
+      font-size: 7vh;
+      line-height: 8vh;
+      text-align: left;
+    }
+
+    h3 {
+      font-size: 5vh;
+      line-height: 8vh;
+    }
+
+    h1 + h2,
+    h2 + h3,
+    h3 + h2 {
+      margin-top: 8vh;
+    }
+
+    h1 + p,
+    h2 + ul,
+    h2 + ol {
+      margin-top: 6vh;
+    }
+
+    ul, ol {
+      text-align: left;
+    }
+
+    ol > li + li,
+    ul > li + li {
+      margin-top: 3vh;
+    }
+
+    ol {
+      padding-left: 0;
+      list-style-position: inside;
+    }
+
+    ol ol,
+    ul ul {
+      margin-top: 3vh;
+      font-size: 70%;
+      line-height: 100%;
+    }
+
+    ol ol > li + li,
+    ul ul > li + li {
+      margin-top: 3vh;
+    }
+
+    #pagination {
+      position: fixed;
+      top: 2vh;
+      right: 2vw;
+      color: #444;
+      background-color: white;
+      font-size: 1vh;
+      line-height: 1vh;
+      padding: 0.5vh 0.25vw 0.2vh;
+    }
+
+    sup {
+      color: red;
+    }
+
+    section.full-image {
+      padding: 0;
+      position: relative;
+      justify-content: center;
+      align-items: center;
+      background-size: cover;
+    }
+
+    section.full-image h2 {
+      background: rgba(0,0,0,0.8);
+      position: absolute;
+      z-index: 2;
+      border-radius: 20px;
+      color: #ffff;
+      top: 50%;
+      left: 50%;
+      width: 60vw;
+      transform: translateX(-50%) translateY(-50%);
+    }
+
+    section:has(> blockquote) {
+      background: #222;
+      color: #fff;
+      justify-content: center;
+      align-items: center;
+    }
+
+    section.reflect li {
+      font-size: 80%;
+    }
+
+    blockquote {
+      font-size: 7vh;
+      line-height: 9vh;
+      text-wrap: balance;
+    }
+
+    blockquote cite {
+      display: block;
+      font-size: 4vh;
+      padding-top: 8vh;
+    }
+
+  </style>
+</head>
+<body>
+  <div id="pagination"></div>
+  <div class="container">
+    <section class="cover--first" style="position: relative">
+      <h1>Trabe</h1>
+      <img src="assets/trabe-logo.png" alt="Trabe logo" style="height: 40vh; margin: 6vh 0"/>
+      <h2>Asís & David</h2>
+
+      <div style="position:absolute; bottom: 1vh; right: 1vw; padding: 1vh 1vw; background-color: #f0f0ea; font-size: 2vh; line-height: 2vh">
+        https://trabe-teaching.github.io/criterio-en-los-tiempos-de-la-ia
+      </div>
+    </section>
+
+    <section>
+      <h2>Sobre nosotros</h2>
+      <ul>
+        <li>20+ años de experiencia.</li>
+        <li>Desarrollamos front/back con JS/TS.</li>
+        <li>Hemos trabajado con múltiples stacks y frameworks: RoR, JEE, .NET, PHP.</li>
+        <li>Dearrollamos aplicaciones y frameworks para otros desarrolladores.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Nuestras obsesiones (últimamente)</h2>
+      <ul>
+        <li>Búsqueda de soluciones simples (soluciones vainilla).</li>
+        <li>Uso responsable de la IA.</li>
+      </ul>
+    </section>
+
+    <section class="blue">
+      <h1>El criterio en los tiempos de la IA</h1>
+    </section>
+
+    <section class="disclaimer">
+      <h2>Se vienen opiniones personales</h2>
+    </section>
+
+    <section>
+      <blockquote>
+        "simple" is not the same as "easy"
+        <cite>Rich Hickey - <a href="https://www.infoq.com/presentations/Simple-Made-Easy/">Simple made easy</a></cite>
+      </blockquote>
+    </section>
+
+    <section>
+      <img src="assets/criterio.png" alt="Criterio según la RAE" style="display: block; width: 100%; height: 100dvh; object-fit: contain; object-position: center;"/>
+    </section>
+
+    <section>
+      <h2>(Para nosotros) El criterio en desarrollo de SW</h2>
+      <ul>
+        <li>Capacidad para elegir la solución más adecuada para cada caso.</li>
+        <li>Saber qué es sencillo y qué es simple.</li>
+        <li>Preferir lo simple.</li>
+      </p>
+    </section>
+
+    <section>
+      <h2>Ventajas de lo simple</h2>
+      <ul>
+        <li>Menos errores.</li>
+        <li>Más mantenible.</li>
+        <li>Menos esfuerzo cognitivo.</li>
+      </ul>
+    </section>
+
+    <section class="black">
+      <h1>Ejemplo: Angular vs React</h1>
+      <h2>El enfoque de 2 funcionalidades</h2>
+    </section>
+
+    <section class="center">
+      <h1>Inyección de dependencias</h1>
+    </section>
+
+    <section class="source">
+      <pre><code class="language-ts">
+// sassy-logger.ts
+import { Injectable } from '@angular/core';
+
+@Injectable({ providedIn: 'root' })
+export class SassyLogger {
+  log(message: string): void {
+    console.log(`[Obi-Wan] ${message}`);
+  }
+}
+
+// obi-wan.ts
+import { Component, effect, inject } from '@angular/core';
+import { SassyLogger } from './sassy-logger';
+
+@Component({
+  selector: 'app-obiwan',
+  template: `&lt;p&gt;Jedi Master&lt;/p&gt;`,
+})
+export class Obiwan {
+  private readonly logger = inject(SassyLogger);
+
+  constructor() {
+    effect(() => this.logger.log('Hello there'));
+  }
+}
+
+// &lt;app-obiwan /&gt;
+      </code></pre>
+    </section>
+
+    <section class="source">
+      <pre><code class="language-ts">
+// sassy-logger.ts
+export const sassyLogger = {
+  log(message: string): void {
+    console.log(`[Obi-Wan] ${message}`);
+  },
+};
+
+// obi-wan.ts
+import { useEffect } from 'react';
+import { sassyLogger } from './sassy-logger';
+
+export function Obiwan() {
+  useEffect(() => {
+    sassyLogger.log('Hello there');
+  }, []);
+
+  return &lt;p&gt;Jedi master&lt;/&gt;;
+}
+
+// &lt;Obiwan /&gt;
+      </code></pre>
+    </section>
+
+    <section class="source">
+      <pre><code class="language-ts">
+import { TestBed } from '@angular/core/testing';
+import { test, vi } from 'vitest';
+import { Obiwan } from './obiwan';
+import { SassyLogger } from './sassy-logger';
+
+test('Obiwan with an injected logger', () => {
+  const logger = { log: vi.fn&lt;(message: string) => void&gt;() };
+
+  TestBed.configureTestingModule({ imports: [Obiwan] });
+  TestBed.overrideProvider(SassyLogger, { useValue: logger });
+
+  const fixture = TestBed.createComponent(Obiwan);
+  fixture.detectChanges();
+
+  // Assert on logger.log here.
+});
+      </code></pre>
+    </section>
+    <section class="source">
+      <pre><code class="language-ts">
+import { cleanup, render } from '@testing-library/react';
+import { afterEach, test, vi } from 'vitest';
+import { Obiwan } from './Obiwan';
+import { sassyLogger } from './sassy-logger';
+
+vi.mock(import('./sassy-logger'), () => ({
+  sassyLogger: { log: vi.fn() },
+}));
+
+test('Obiwan with a mocked logger module', () => {
+  const log = vi.mocked(sassyLogger.log);
+
+  render(&lt;Obiwan /&gt;);
+
+  // Assert on log here.
+});
+      </code></pre>
+    </section>
+
+    <section class="center">
+      <h1>DI explícita</h1>
+    </section>
+
+    <section class="source">
+      <pre><code class="language-ts">
+import { Component, effect, input } from '@angular/core';
+
+type Logger = { log(message: string): void };
+
+@Component({
+  selector: 'app-obiwan',
+  template: `&lt;p&gt;Jedi Master&lt;/p&gt;`,
+})
+export class Obiwan {
+  readonly logger = input.required&lt;Logger&gt;();
+
+  constructor() {
+    effect(() => this.logger().log('Hello there'));
+  }
+}
+
+// &lt;app-obiwan input=[logger] /&gt;
+      </code></pre>
+    </section>
+
+    <section class="source">
+      <pre><code class="language-ts">
+import { useEffect } from 'react';
+
+type Logger = { log(message: string): void };
+
+type ObiwanProps = {
+  log: Logger
+};
+
+export function Obiwan({ log }: ObiwanProps) {
+  useEffect(() => {
+    log('Hello there');
+  }, [log]);
+
+  return &lt;p&gt;Jedi master&lt;/&gt;;
+}
+
+// &lt;Obiwan logger={logger} /&gt;
+      </code></pre>
+    </section>
+
+    <section class="source">
+      <pre><code class="language-ts">
+import { TestBed } from '@angular/core/testing';
+import { test, vi } from 'vitest';
+import { Obiwan } from './obiwan';
+
+test('Obiwan with a logger input', () => {
+  const logger = { log: vi.fn&lt;(message: string) => void&gt;() };
+
+  TestBed.configureTestingModule({ imports: [Obiwan] });
+
+  const fixture = TestBed.createComponent(Obiwan);
+  fixture.componentRef.setInput('logger', logger);
+  fixture.detectChanges();
+
+  // Assert on logger.log here.
+});
+      </code></pre>
+    </section>
+
+    <section class="source">
+      <pre><code class="language-ts">
+import { cleanup, render } from '@testing-library/react';
+import { afterEach, test, vi } from 'vitest';
+import { Obiwan } from './Obiwan';
+
+test('Obiwan with a log prop', () => {
+  const log = vi.fn&lt;(message: string) => void&gt;();
+
+  render(&lt;Obiwan log={log} /&gt;);
+
+  // Assert on log here.
+});
+      </code></pre>
+    </section>
+
+    <section class="center">
+      <h1>Renderizado condicional</h1>
+    </section>
+
+    <section class="source">
+      <pre><code class="language-ts">
+import { Component, input } from '@angular/core';
+import { VersionA, VersionB } from './versions';
+
+@Component({
+  selector: 'app-conditional',
+  imports: [VersionA, VersionB],
+  template: `
+    @if (type() === 'A') {
+      &lt;app-version-a /&gt;
+    } @else {
+      &lt;app-version-b /&gt;
+    }
+  `,
+})
+export class Conditional {
+  readonly type = input.required<'A' | 'B'>();
+}
+
+// &lt;app-conditional type="A" /&gt;
+      </code></pre>
+    </section>
+
+    <section class="source">
+      <pre><code class="language-ts">
+import { NgIf } from '@angular/common';
+import { Component, input } from '@angular/core';
+import { VersionA, VersionB } from './versions';
+
+@Component({
+  selector: 'app-conditional',
+  imports: [NgIf, VersionA, VersionB],
+  template: `
+    &lt;app-version-a *ngIf="type() === 'A'; else versionB" /&gt;
+
+    &lt;ng-template #versionB&gt;
+      &lt;app-version-b /&gt;
+    &lt;/ng-template&gt;
+  `,
+})
+export class Conditional {
+  readonly type = input.required&lt;'A' | 'B'&gt;();
+}
+
+// &lt;app-conditional type="A" /&gt;
+      </code></pre>
+    </section>
+
+    <section class="source">
+      <pre><code class="language-ts">
+import { VersionA, VersionB } from './versions';
+
+export function Conditional({ type }: { type: 'A' | 'B' }) {
+  if (type === 'A') {
+    return &lt;VersionA /&gt;
+  }
+
+  return &lt;VersionB /&gt;
+}
+
+// &lt;Conditional type="A" /&gt;
+      </code></pre>
+    </section>
+
+    <section class="source">
+      <pre><code class="language-ts">
+import { NgComponentOutlet } from '@angular/common';
+import { Component, computed, input } from '@angular/core';
+import { VersionA, VersionB } from './versions';
+
+@Component({
+  selector: 'app-conditional',
+  imports: [NgComponentOutlet],
+  template: `&lt;ng-container *ngComponentOutlet="comp()" /&gt;`,
+})
+export class Conditional {
+  readonly type = input.required&lt;'A' | 'B'&gt;();
+  readonly comp = computed(() => (this.type() === 'A' ? VersionA : VersionB));
+}
+
+// &lt;app-conditional type="A" /&gt;
+      </code></pre>
+    </section>
+
+    <section class="source">
+      <pre><code class="language-ts">
+import { VersionA, VersionB } from './versions';
+
+export function Conditional({ type }: { type: 'A' | 'B' }) {
+  const Comp = type === 'A' ? VersionA : VersionB;
+
+  return &lt;Comp /&gt;
+}
+
+// &lt;Conditional type="A" /&gt;
+      </code></pre>
+    </section>
+
+    <section>
+      <h2>Nuestro criterio: mejor React</h2>
+      <ul>
+        <li>Es JavasScript/Typescript.</li>
+        <li>API con superficie más pequeña.</li>
+        <li>Menos sobrecarga cognitiva.</li>
+        <li>Es más vainilla (pero sin partir de cero).</li>
+      </ul>
+    </section>
+
+    <section class="center">
+      <h1>Más sencillo. Es simpl-ish</h1>
+      <p>
+      El framework es (internamente) complejo, pero la API es sencilla.<br/>El modelo de ejecución y la sintáxis es simple en comparación con Angular.
+      </p>
+    </section>
+
+
+    <section>
+      <h2>De dónde sale el criterio</h2>
+      <ul>
+        <li>Experiencia.</li>
+        <li>Leer, probar, experimentar.</li>
+        <li>Cagarla.</li>
+      </ul>
+    </section>
+
+    <section class="center">
+      <h1>Criterio en tiempos de IA</h1>
+    </section>
+
+    <section>
+      <img src="assets/chatgpt-1.png" alt="ChatGPT prompt" style="display: block; height: 70dvh; margin: auto"/>
+    </section>
+
+    <section>
+      <h2>Los problemas</h2>
+      <ul>
+        <li>
+          Loros estocásticos
+          <a href="https://dl.acm.org/doi/10.1145/3442188.3445922">
+            <small>
+              On the Dangers of Stochastic Parrots: Can Language Models Be Too Big? 🦜
+            </small>
+          </a>
+        </li>
+        <li>
+          La máquina del bullshit.
+          <a href="https://link.springer.com/article/10.1007/s10676-024-09775-5">
+            <small>ChatGPT is bullshit</small>
+          </a>
+        </li>
+        <li>La media y los valores espúreos.</li>
+        <li>El conjunto de entrenamiento.</li>
+        <li>El sesgo</li>
+      </ul>
+    </section>
+
+    <section>
+      <blockquote>
+        Trabajar con agentes es como tener un grupo de juniors a tu cargo
+      </blockquote>
+    </section>
+
+    <section>
+      <h2>Cómo llega un junior a senior. Por qué la IA no puede ser una herramienta educativa</h2>
+      <ul>
+        <li>Offloading vs Outsourcing.</li>
+        <li>Offloading: experto usa una herramienta para aliviar su trabajo. Tiene capacidad para vetar.</li>
+        <li>Outsourcing: no experto usa herramienta para hacer su trabajo. No hay capacidad de veto. No hay aprendizaje.</li>
+        <li>La herramienta no es conocimiento/capacidad (con excel lo teníamos todos claro).</li>
+      </ul>
+    </section>
+
+    <section class="center">
+      <h1>Un senior puede hacer offloading. Un junior solo outsourcing.</h1>
+    </section>
+
+    <section>
+      <blockquote>
+        La labor de un ingeniero ya no es programar o diseñar, es entender el negocio y poner a trabajar a la IA
+      </blockquote>
+    </section>
+
+    <section>
+      <h2>Tokenmaxxing</h2>
+      <ul>
+        <li>Swarms de agentes.</li>
+        <li>Aumentar la producción. Nueva métrica: PRs/tiempo.</li>
+        <li>La review humana es el cuello de botella. AI Brain Fry (AI Review Fatigue).</li>
+        <li>Sesgo + agotamiento => IA Slop. Deuda cognitiva.</li>
+      </ul>
+    </section>
+
+
+    <section class="center">
+      <h1>La experiencia deja de ser importante</h1>
+      <p>
+        Años de metodologías, patrones, buenas prácticas, etc. Ya no importan.
+      </p>
+    </section>
+
+    <section class="center">
+      <h1>Sencillo no es igual a simple</h1>
+    </section>
+
+    <section class="center">
+      <img src="assets/chatgpt-1.png" alt="ChatGPT prompt" style="display: block; height: 70dvh; margin: auto"/>
+      <p style="padding-top: 4vh">Promptear es sencillo. ¿Es simple la respuesta?</p>
+    </section>
+
+    <section>
+      <h2>Es preocupante...</h2>
+      <ul>
+        <li>El sesgo.</li>
+        <li>La ausencia de responsabilidad.</li>
+        <li>El coste subvencionado y la competencia desleal.</li>
+        <li>El deskilling.</li>
+      </ul>
+    </section>
+
+    <section class="center">
+      <h1>¿Y qué va a pasar cuando explote la burbuja?</h1>
+    </section>
+
+    <section class="disclaimer">
+      <h1>Fight back against fascism</h1>
+    </section>
+
+    <section class="black">
+      <h2>¿IA si o IA no?</h2>
+    </section>
+  </div>
+
+  <script>
+    const observeSectionIntersection = section => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            location.assign(`#${section.id}`);
+          }
+        })
+      }, {
+        root: document.querySelector(".container"),
+        threshold: 0.5,
+      });
+
+      observer.observe(section);
+    }
+
+    document.querySelectorAll("section").forEach((section, index) => {
+      section.id = `slide-${index}`;
+
+      observeSectionIntersection(section);
+    });
+
+    const updatePagination = () => {
+      const totalPages = document.querySelectorAll("section").length;
+      const currentPage = Number(location.hash.replace("#slide-","")) + 1;
+
+      document.getElementById("pagination").innerHTML = `${currentPage}/${totalPages}`;
+    }
+
+    updatePagination();
+    window.addEventListener("hashchange", updatePagination);
+  </script>
+  <script src="https://unpkg.com/prismjs@1.29.0/components/prism-core.min.js"></script>
+	<script src="https://unpkg.com/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</body>
+</html>
