@@ -1,0 +1,14 @@
+index.html
+  h_c4ca1c27a51f2b 720-721,732,763,765-807,812-813,818-824,827-833,838
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "de0ef81e49fc19672bae3b179a3316b8ff7d26a9",
+  "prompts": {},
+  "humans": {
+    "h_c4ca1c27a51f2b": {
+      "author": "Asis Garcia <asis.garcia@trabe.io>"
+    }
+  }
+}
